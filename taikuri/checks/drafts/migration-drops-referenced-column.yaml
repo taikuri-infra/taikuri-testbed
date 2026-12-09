@@ -1,0 +1,13 @@
+id: migration-drops-referenced-column
+name: Migration must not drop a referenced column
+code: 30410
+kind: schema
+tier: blocking
+schema:
+  rule: migration-drops-referenced-column
+witness_format: "file:line in the PR's migration dropping a column the as-built schema still references"
+repair_hint: >-
+  The column you are dropping is a foreign-key target (or a foreign-key column)
+  in the as-built schema — removing it breaks that reference. Either keep the
+  column, or drop the referencing foreign key first in the same migration, then
+  drop the column.
