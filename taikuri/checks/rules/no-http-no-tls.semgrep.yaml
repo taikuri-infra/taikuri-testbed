@@ -1,29 +1,51 @@
 # security-starter / no-http-no-tls
 #
-# Go: flags http.ListenAndServe (plaintext, no TLS) bound to a string-literal
-# address that is NOT loopback. Serving plaintext HTTP on a non-localhost bind
-# exposes unencrypted traffic on the network. Deliberately low-FP: a variable
-# bind address is left alone (we cannot know its value), and 127.0.0.1 /
-# localhost binds (dev servers) are allowed.
+# Go: flags plaintext (no-TLS) HTTP in two shapes —
+#   1. OUTBOUND client calls (http.Get/Post/PostForm/Head/NewRequest[WithContext])
+#      to a string-literal URL whose scheme is http:// — the card's advertised
+#      insecure usage. https:// literals and variable URLs are left alone.
+#   2. http.ListenAndServe (serving plaintext) bound to a string-literal address
+#      that is NOT loopback — serving unencrypted traffic on the network.
+# Deliberately low-FP: only string-literal URLs/binds are judged (a variable we
+# cannot evaluate is left alone), and 127.0.0.1 / localhost binds (dev servers)
+# are allowed.
 #
 # Pinned-version note: validated on semgrep 1.152.0 (local) and 1.184.0 (Docker).
 rules:
   - id: no-http-no-tls
     patterns:
-      - pattern: http.ListenAndServe($ADDR, $H)
-      # Only consider string-literal binds...
-      - metavariable-pattern:
-          metavariable: $ADDR
-          pattern: '"..."'
-      # ...that are not loopback (localhost / 127.0.0.1). metavariable-regex
-      # matches the literal's source text, so the leading quote is required —
-      # this anchors the loopback lookahead to the start of the address value.
-      - metavariable-regex:
-          metavariable: $ADDR
-          regex: '^"(?!127\.0\.0\.1)(?!localhost)'
+      - pattern-either:
+          # 1) Outbound client call to a plaintext http:// URL literal.
+          - patterns:
+              - pattern-either:
+                  - pattern: http.Get($URL)
+                  - pattern: http.Post($URL, ...)
+                  - pattern: http.PostForm($URL, ...)
+                  - pattern: http.Head($URL)
+                  - pattern: http.NewRequest($M, $URL, ...)
+                  - pattern: http.NewRequestWithContext($CTX, $M, $URL, ...)
+              # metavariable-regex matches the literal's source text, so the
+              # leading quote anchors the scheme check to the start of the value.
+              # "https://…" does not match (the char after http is 's', not ':').
+              - metavariable-regex:
+                  metavariable: $URL
+                  regex: '^"http://'
+          # 2) Plaintext ListenAndServe on a non-loopback string-literal bind.
+          - patterns:
+              - pattern: http.ListenAndServe($ADDR, $H)
+              # Only consider string-literal binds...
+              - metavariable-pattern:
+                  metavariable: $ADDR
+                  pattern: '"..."'
+              # ...that are not loopback (localhost / 127.0.0.1). The leading
+              # quote anchors the loopback lookahead to the start of the address.
+              - metavariable-regex:
+                  metavariable: $ADDR
+                  regex: '^"(?!127\.0\.0\.1)(?!localhost)'
     message: >-
-      http.ListenAndServe serves plaintext HTTP on a non-localhost address.
-      Use http.ListenAndServeTLS with a certificate, or terminate TLS at a
-      trusted proxy; bind to 127.0.0.1/localhost only for local development.
+      Plaintext HTTP without TLS: an outbound http:// call or an
+      http.ListenAndServe on a non-localhost address exposes unencrypted
+      traffic. Use https:// / http.ListenAndServeTLS with a certificate, or
+      terminate TLS at a trusted proxy; plain http:// is only for loopback.
     languages: [go]
     severity: ERROR
