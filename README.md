@@ -29,3 +29,5 @@ this repo builds clean (`go build ./...` passes).
 
 Each milestone uncomments / adds exactly the violation it needs, runs the gate,
 then reverts — keeping `main` green between demos.
+
+<!-- t1 clean PR -->
