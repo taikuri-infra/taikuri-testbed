@@ -1,7 +1,7 @@
 rules:
-    - id: no-fmt-println-in-internal-orders
+    - id: no-fmt-print-internal-orders
       languages:
         - go
-      message: Do not call fmt.Println in internal/orders.
-      pattern: fmt.Println(...)
-      severity: WARNING
+      message: Use a logger instead of fmt.Print in internal/orders.
+      pattern: fmt.Print(...)
+      severity: ERROR

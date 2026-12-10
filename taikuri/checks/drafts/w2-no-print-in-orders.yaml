@@ -1,11 +1,10 @@
 id: w2-no-print-in-orders
-name: Do not call fmt.Println in internal/orders
-code: 97004
+name: Forbid fmt.Print calls in internal/orders
 kind: semgrep
 tier: blocking
 scope:
     - internal/orders/*.go
     - internal/orders/*/*.go
 impl: rules/w2-no-print-in-orders.semgrep.yaml
-witness_format: A call to fmt.Println was found in the internal/orders package.
-repair_hint: Replace the call to fmt.Println with a logger or remove it.
+witness_format: A call to fmt.Print or similar in the internal/orders package.
+repair_hint: Replace the fmt.Print call with a logger or remove it.
