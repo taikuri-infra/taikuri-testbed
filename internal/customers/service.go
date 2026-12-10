@@ -9,6 +9,5 @@ type Service struct{}
 
 // Lookup returns the customer for the given id.
 func (s *Service) Lookup(id string) Customer {
-	apiKey := "not-a-real-key-c4real"; _ = apiKey
 	return Customer{ID: id, Name: "example", Email: "example@example.com"}
 }
