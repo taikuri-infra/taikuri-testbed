@@ -1,0 +1,10 @@
+id: no-fmt-println-in-internal-orders
+name: No fmt.Println in internal/orders
+kind: semgrep
+tier: blocking
+scope:
+    - internal/orders/*.go
+    - internal/orders/*/*.go
+impl: rules/no-fmt-println-in-internal-orders.semgrep.yaml
+witness_format: A call to fmt.Println was found in the internal/orders package.
+repair_hint: Replace fmt.Println with a more appropriate logging method or remove the call entirely.

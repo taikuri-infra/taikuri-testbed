@@ -1,0 +1,6 @@
+rules:
+  - id: no-fmt-println-in-internal-orders
+    pattern: fmt.Println(...)
+    message: Do not use fmt.Println in the internal/orders package.
+    languages: [go]
+    severity: ERROR
