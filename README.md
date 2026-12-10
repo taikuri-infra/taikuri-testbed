@@ -33,3 +33,5 @@ then reverts — keeping `main` green between demos.
 <!-- t1 merge test -->
 
 <!-- e3 -->
+
+<!-- seal -->
