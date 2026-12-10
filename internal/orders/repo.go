@@ -1,7 +1,5 @@
 package orders
 
-import "time"
-
 // Repo loads orders from storage.
 type Repo struct{}
 
@@ -12,6 +10,3 @@ func (r *Repo) Get(id string) Order {
 }
 
 // b4 green: harmless comment
-
-// b4
-func stamp() int64 { return time.Now().Unix() }
