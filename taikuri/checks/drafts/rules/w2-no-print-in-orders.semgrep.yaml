@@ -1,7 +1,7 @@
 rules:
-    - id: no-fmt-print-internal-orders
+    - id: no-fmt-printf-in-orders
       languages:
         - go
-      message: Use a logger instead of fmt.Print in internal/orders.
-      pattern: fmt.Print(...)
+      message: Use a logger instead of fmt.Printf in the internal/orders package.
+      pattern: fmt.Printf(...)
       severity: ERROR

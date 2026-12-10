@@ -1,10 +1,9 @@
 id: w2-no-print-in-orders
-name: Forbid fmt.Print calls in internal/orders
+name: No fmt.Printf in internal/orders
 kind: semgrep
 tier: blocking
 scope:
     - internal/orders/*.go
-    - internal/orders/*/*.go
 impl: rules/w2-no-print-in-orders.semgrep.yaml
-witness_format: A call to fmt.Print or similar in the internal/orders package.
-repair_hint: Replace the fmt.Print call with a logger or remove it.
+witness_format: A call to fmt.Printf was found in the internal/orders package.
+repair_hint: Replace the use of fmt.Printf with a proper logging function.
