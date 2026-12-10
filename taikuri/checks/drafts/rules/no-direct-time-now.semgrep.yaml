@@ -1,0 +1,11 @@
+rules:
+  - id: no-direct-time-now
+    pattern: time.Now()
+    message: Direct use of time.Now() is not allowed. Use an injected clock instead.
+    languages: [go]
+    severity: ERROR
+  - id: no-direct-time-since
+    pattern: time.Since($X)
+    message: Direct use of time.Since() is not allowed. Use an injected clock instead.
+    languages: [go]
+    severity: ERROR
