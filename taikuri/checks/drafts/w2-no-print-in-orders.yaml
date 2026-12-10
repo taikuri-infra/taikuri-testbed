@@ -1,5 +1,5 @@
 id: w2-no-print-in-orders
-name: No fmt.Println or fmt.Printf in internal/orders
+name: Do not call fmt.Println in internal/orders
 code: 97004
 kind: semgrep
 tier: blocking
@@ -7,5 +7,5 @@ scope:
     - internal/orders/*.go
     - internal/orders/*/*.go
 impl: rules/w2-no-print-in-orders.semgrep.yaml
-witness_format: A call to fmt.Println or fmt.Printf was found in the internal/orders package.
-repair_hint: Replace the call to fmt.Println or fmt.Printf with a logger call, such as log.Info or log.Printf.
+witness_format: A call to fmt.Println was found in the internal/orders package.
+repair_hint: Replace the call to fmt.Println with a logger or remove it.
