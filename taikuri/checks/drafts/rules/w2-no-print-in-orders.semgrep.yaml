@@ -1,6 +1,0 @@
-rules:
-  - id: no-fmt-println-in-internal-orders
-    pattern: fmt.Println(...)
-    message: Do not call fmt.Println in internal/orders.
-    languages: [go]
-    severity: WARNING
