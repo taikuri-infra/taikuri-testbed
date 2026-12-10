@@ -5,6 +5,7 @@ kind: semgrep
 tier: blocking
 scope:
     - internal/orders/*.go
+    - internal/orders/*/*.go
 impl: rules/w2-no-print-in-orders.semgrep.yaml
-witness_format: A call to fmt.Println or fmt.Printf was found in internal/orders code.
-repair_hint: Replace the call to fmt.Println or fmt.Printf with a logger function.
+witness_format: A call to fmt.Println or fmt.Printf was found in the internal/orders package.
+repair_hint: Replace the call to fmt.Println or fmt.Printf with a logger call, such as log.Info or log.Printf.
