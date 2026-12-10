@@ -1,0 +1,6 @@
+rules:
+  - id: no-direct-time-now
+    pattern: time.Now()
+    message: Direct call to time.Now() is not allowed. Use an injected clock instead.
+    languages: [go]
+    severity: ERROR
