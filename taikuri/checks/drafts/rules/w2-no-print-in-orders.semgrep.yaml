@@ -1,0 +1,9 @@
+rules:
+    - id: no-fmt-println-printf-in-orders
+      languages:
+        - go
+      message: Use a logger instead of fmt.Println or fmt.Printf.
+      pattern-either:
+        - pattern: fmt.Println(...)
+        - pattern: fmt.Printf(...)
+      severity: WARNING
