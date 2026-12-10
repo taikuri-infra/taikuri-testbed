@@ -1,0 +1,7 @@
+id: no-request-body-logging
+name: Never log request bodies
+kind: semgrep
+tier: blocking
+impl: rules/no-request-body-logging.semgrep.yaml
+witness_format: Logged request body found at {file}:{line}
+repair_hint: Remove or sanitize the request body from the logging call.

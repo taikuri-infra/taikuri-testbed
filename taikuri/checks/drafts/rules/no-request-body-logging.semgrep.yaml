@@ -1,0 +1,7 @@
+rules:
+  - id: no-request-body-logging
+    pattern: |
+        logger.{{call}}(request.body)
+    message: Do not log request bodies.
+    languages: [python, javascript, java, ruby, php, csharp, go]
+    severity: ERROR
