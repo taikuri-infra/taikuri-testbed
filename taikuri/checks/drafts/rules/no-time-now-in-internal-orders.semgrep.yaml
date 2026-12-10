@@ -1,0 +1,7 @@
+rules:
+  - id: no-time-now-in-internal-orders
+    patterns:
+      - pattern: time.Now()
+    message: Direct use of time.Now() is not allowed in the internal/orders package. Use an injected clock instead.
+    languages: [go]
+    severity: ERROR

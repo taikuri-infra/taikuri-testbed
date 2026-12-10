@@ -1,0 +1,9 @@
+id: no-time-now-in-internal-orders
+name: No direct use of time.Now() in internal/orders
+kind: semgrep
+tier: blocking
+scope:
+    - internal/orders/**/*
+impl: rules/no-time-now-in-internal-orders.semgrep.yaml
+witness_format: File {file} at line {line} directly calls time.Now() in the internal/orders package.
+repair_hint: Replace the direct call to time.Now() with an injected clock interface to allow testability and control over time.
