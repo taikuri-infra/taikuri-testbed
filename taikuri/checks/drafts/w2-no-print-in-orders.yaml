@@ -1,9 +1,10 @@
 id: w2-no-print-in-orders
-name: No fmt.Printf in internal/orders
+name: No println in internal/orders
 kind: semgrep
 tier: blocking
 scope:
     - internal/orders/*.go
+    - internal/orders/*/*.go
 impl: rules/w2-no-print-in-orders.semgrep.yaml
-witness_format: A call to fmt.Printf was found in the internal/orders package.
-repair_hint: Replace the use of fmt.Printf with a proper logging function.
+witness_format: A println statement was found in the internal/orders package.
+repair_hint: Remove the println statement and use a proper logging mechanism instead.

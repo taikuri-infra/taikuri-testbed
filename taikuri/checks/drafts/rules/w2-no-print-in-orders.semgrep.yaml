@@ -1,7 +1,7 @@
 rules:
-    - id: no-fmt-printf-in-orders
+    - id: no-println-in-internal-orders
       languages:
         - go
-      message: Use a logger instead of fmt.Printf in the internal/orders package.
-      pattern: fmt.Printf(...)
+      message: Use a proper logging mechanism instead of println.
+      pattern: println(...)
       severity: ERROR
