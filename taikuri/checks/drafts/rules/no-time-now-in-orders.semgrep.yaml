@@ -1,0 +1,7 @@
+rules:
+  - id: no-direct-time-functions
+    pattern: |
+        time.$(x: {Now, Since})$()
+    message: Direct use of time.Now() or time.Since() is not allowed. Use an injected clock instead.
+    languages: [go]
+    severity: ERROR

@@ -1,0 +1,10 @@
+id: no-time-now-in-orders
+name: No direct use of time.Now() or time.Since() in internal/orders
+kind: semgrep
+tier: blocking
+scope:
+    - internal/orders/*.go
+    - internal/orders/*/*.go
+impl: rules/no-time-now-in-orders.semgrep.yaml
+witness_format: A direct call to time.Now() or time.Since() was found in the code.
+repair_hint: Replace the direct call to time.Now() or time.Since() with a call to an injected clock interface.
