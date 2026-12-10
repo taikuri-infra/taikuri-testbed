@@ -31,3 +31,5 @@ Each milestone uncomments / adds exactly the violation it needs, runs the gate,
 then reverts — keeping `main` green between demos.
 
 <!-- t1 merge test -->
+
+<!-- j1 -->
