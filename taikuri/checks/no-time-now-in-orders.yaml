@@ -1,10 +1,10 @@
 id: no-time-now-in-orders
-name: No direct use of time.Now() in internal/orders
+name: No direct call to time.Now() in internal/orders
 kind: semgrep
 tier: blocking
 scope:
     - internal/orders/*.go
     - internal/orders/*/*.go
 impl: rules/no-time-now-in-orders.semgrep.yaml
-witness_format: A direct call to time.Now() was found in the internal/orders package.
-repair_hint: Replace the direct call to time.Now() with an injected clock interface.
+witness_format: A direct call to time.Now() was found in the code.
+repair_hint: Replace the call to time.Now() with a call to the injected clock (e.g., clock.Now()).
