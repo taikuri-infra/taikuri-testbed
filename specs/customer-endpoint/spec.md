@@ -1,7 +1,7 @@
 ---
 spec: SPEC-003
 section: customer-endpoint
-version: 1
+version: 2
 deps: []
 ---
 
@@ -10,5 +10,5 @@ deps: []
 ## Requirements
 
 - R1: SHALL provide a GET /customers/{id} endpoint that returns a customer by id.
-- R2: SHALL return a 404 status code when the requested customer is not found.
+- R2: SHALL return a 404 JSON error body when the requested customer does not exist.
 - R3: SHALL not include email addresses in the response to unauthenticated callers.
