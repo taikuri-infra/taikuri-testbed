@@ -1,10 +1,10 @@
 id: w2-no-print-in-orders
-name: No println in internal/orders
+name: Do not print to stdout from internal/orders
 kind: semgrep
 tier: blocking
 scope:
     - internal/orders/*.go
     - internal/orders/*/*.go
 impl: rules/w2-no-print-in-orders.semgrep.yaml
-witness_format: A println statement was found in the internal/orders package.
-repair_hint: Remove the println statement and use a proper logging mechanism instead.
+witness_format: A print statement to stdout was found in the internal/orders package.
+repair_hint: Remove or replace the stdout print statement with a proper logging mechanism.

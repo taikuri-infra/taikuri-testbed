@@ -1,7 +1,13 @@
 rules:
-    - id: no-println-in-internal-orders
+    - id: no-stdout-print-internal-orders
       languages:
         - go
-      message: Use a proper logging mechanism instead of println.
-      pattern: println(...)
+      message: Printing to stdout is not allowed in the internal/orders package. Use a proper logging mechanism instead.
+      pattern: fmt.Println(...)
+      severity: ERROR
+    - id: no-stdout-print-internal-orders-printf
+      languages:
+        - go
+      message: Printing to stdout is not allowed in the internal/orders package. Use a proper logging mechanism instead.
+      pattern: fmt.Printf(...)
       severity: ERROR
