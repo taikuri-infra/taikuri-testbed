@@ -1,6 +1,10 @@
 rules:
-  - id: no-fmt-println-in-internal-orders
-    pattern: fmt.Println(...)
-    message: Do not call fmt.Println in internal/orders.
-    languages: [go]
-    severity: WARNING
+    - id: no-fmt-print-in-internal-orders
+      languages:
+        - go
+      message: Use a proper logging mechanism instead of fmt.Print functions.
+      pattern-either:
+        - pattern: fmt.Println(...)
+        - pattern: fmt.Printf(...)
+        - pattern: fmt.Print(...)
+      severity: ERROR
