@@ -39,3 +39,5 @@ then reverts — keeping `main` green between demos.
 <!-- seal2 -->
 
 <!-- seal3 -->
+
+<!-- r2 -->
